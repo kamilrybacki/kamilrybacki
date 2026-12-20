@@ -1,0 +1,74 @@
+name: Refresh blog links
+on:
+  schedule:
+    - cron: '27 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/writing.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  writing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the latest three article titles
+        shell: python
+        run: |
+          import html
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          site = 'https://kamilrybacki.github.io'
+          posts = {}
+
+          class Articles(HTMLParser):
+              link = None
+              title = None
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == 'a':
+                      path = (attrs.get('href') or '').removeprefix(site)
+                      self.link = path if re.fullmatch(r'/content/articles/[\w.-]+/?', path) else None
+                  if self.link and tag == 'h3':
+                      self.title = []
+
+              def handle_data(self, data):
+                  if self.title is not None:
+                      self.title.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag == 'h3' and self.title is not None and self.link:
+                      title = ' '.join(''.join(self.title).split())
+                      if title and len(title) < 250:
+                          posts[self.link] = html.escape(title, quote=False).replace('[', '&#91;').replace(']', '&#93;')
+                      self.title = None
+                  if tag == 'a':
+                      self.link = self.title = None
+
+          with urlopen(site + '/', timeout=20) as response:
+              Articles().feed(response.read(2000000).decode('utf-8'))
+          path = Path('README.md')
+          original = path.read_text(encoding='utf-8')
+          start, end = '<!-- posts:start -->', '<!-- posts:end -->'
+          if len(posts) < 3 or original.count(start) != 1 or original.count(end) != 1:
+              raise SystemExit('Check blog markup or README markers. Keeping existing links.')
+          before, rest = original.split(start)
+          _, after = rest.split(end)
+          links = [f'- [{title}]({site}{url})' for url, title in list(posts.items())[:3]]
+          path.write_text('\n'.join([before + start, *links, end + after]), encoding='utf-8')
+      - name: Publish only when the links change
+        run: |
+          git diff --quiet -- README.md && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'Refresh latest writing'
+          git push
