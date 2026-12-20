@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="218" viewBox="0 0 1000 218">
+<title>Kamil Rybacki — Gdańsk, Poland</title>
+<style>
+svg{--bg:#f4f4ed;--ink:#172a31;--wire:#c23d10}
+@media(prefers-color-scheme:dark){svg{--bg:#111c25;--ink:#e0e9e9;--wire:#ff804c}}
+</style>
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="var(--ink)" opacity=".19"/></pattern></defs>
+<rect width="1000" height="218" fill="var(--bg)"/><rect width="1000" height="218" fill="url(#grid)"/>
+<g fill="var(--ink)" font-family="ui-monospace,Consolas,monospace">
+<path d="M16 24h16m-8-8v16M968 24h16m-8-8v16M16 194h16m-8-8v16M968 194h16m-8-8v16" stroke="var(--ink)"/>
+<text x="54" y="58" font-size="16" letter-spacing="3" font-weight="bold" fill="var(--wire)">GDAŃSK / PL</text>
+<text x="50" y="129" font-size="65" font-weight="bold" letter-spacing="-3">Kamil Rybacki</text>
+<text x="54" y="170" font-size="20">Backend systems · Agent infrastructure</text>
+<g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round">
+<g transform="translate(712 27)">
+<path d="M0 10L32 -5H213L181 10Z M181 10L213 -5V21L181 36Z M0 10H181V36H0Z" fill="var(--bg)"/>
+<path d="M12 17h17v12H12z M142 23h21" stroke-width="3"/>
+<path d="M47 18v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10"/>
+<circle cx="128" cy="23" r="3" stroke="none" fill="var(--wire)"/>
+</g>
+<g transform="translate(712 69)">
+<path d="M0 10L32 -5H213L181 10Z M181 10L213 -5V21L181 36Z M0 10H181V36H0Z" fill="var(--bg)"/>
+<path d="M12 17h17v12H12z M142 23h21" stroke-width="3"/>
+<path d="M47 18v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10"/>
+<circle cx="128" cy="23" r="3" stroke="none" fill="var(--wire)"/>
+</g>
+<g transform="translate(712 111)">
+<path d="M0 10L32 -5H213L181 10Z M181 10L213 -5V21L181 36Z M0 10H181V36H0Z" fill="var(--bg)"/>
+<path d="M12 17h17v12H12z M142 23h21" stroke-width="3"/>
+<path d="M47 18v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10"/>
+<circle cx="128" cy="23" r="3" stroke="none" fill="var(--wire)"/>
+</g>
+<g transform="translate(712 153)">
+<path d="M0 10L32 -5H213L181 10Z M181 10L213 -5V21L181 36Z M0 10H181V36H0Z" fill="var(--bg)"/>
+<path d="M12 17h17v12H12z M142 23h21" stroke-width="3"/>
+<path d="M47 18v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10"/>
+<circle cx="128" cy="23" r="3" stroke="none" fill="var(--wire)"/>
+</g>
+</g>
+<g fill="none" stroke="var(--wire)" stroke-width="5" stroke-linecap="round">
+<path d="M732 50H605a21 21 0 0 0 0 42h127M732 134H605a21 21 0 0 0 0 42h127"/>
+<path d="M732 92h-55a21 21 0 0 0 0 42h55"/>
+</g></g></svg>
